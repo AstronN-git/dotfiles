@@ -1,0 +1,7 @@
+font-family = SF Mono
+theme = Adwaita Dark
+cursor-style = underline
+cursor-style-blink = false
+cursor-click-to-move = true
+background-opacity = 0.8
+background-blur = macos-glass-regular
