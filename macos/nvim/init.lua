@@ -1,23 +1,4 @@
-require "launch"
-require "plugins.lazy"
-
-vim.lsp.config.tinymist = {
-  cmd = { "tinymist" },
-  filetypes = { "typst" },
-  root_markers = { ".git", "main.typ" },
-  
-  settings = {
-    formatterMode = "typstyle",      
-    exportPdf = "onSave",            
-  },
-  
-  capabilities = {
-    offsetEncoding = { "utf-8", "utf-16" },
-  },
-}
-
-
-vim.lsp.enable("tinymist")
+require("config.lazy")
 
 local opt = vim.opt
 
@@ -37,3 +18,20 @@ opt.smartcase = true       -- Override ignorecase if search contains capitals
 opt.termguicolors = true   -- Enable 24-bit RGB colors
 opt.signcolumn = "yes"     -- Always show the sign column (prevents text shifting)
 opt.cursorline = true      -- Highlight the current line
+
+opt.clipboard = "unnamedplus" -- Use to system clipboard
+
+vim.cmd.colorscheme "catppuccin-mocha" -- Catppuccin Color Scheme
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { '*' },
+  callback = function(args) pcall(vim.treesitter.start, args.buf) end,
+})
+
+vim.diagnostic.config({
+    virtual_text = {
+        prefix = "",
+        spacing = 4
+    },
+    severity_sort = true,
+})
