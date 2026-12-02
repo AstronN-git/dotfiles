@@ -7,6 +7,7 @@ return {
         config = function() 
             local capabilities = require('blink.cmp').get_lsp_capabilities()
             vim.lsp.config("clangd", {
+                capabilities = capabilities,
                 cmd = {
                     "clangd",
                     "--background-index",
@@ -15,6 +16,11 @@ return {
                     "--completion-style=detailed",
                     "--query-driver=/opt/homebrew/bin/g++-15", 
                 },
+                init_options = {
+                    fallbackFlags = {
+                        "-std=c++23"
+                    }
+                }
             })
 
             vim.lsp.enable("clangd")
